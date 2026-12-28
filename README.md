@@ -3,7 +3,7 @@
 An interactive 60fps 3D graphics playground built from scratch with **React**, **TypeScript**, and **HTML5 Canvas**—with zero external 3D libraries.
 
 ![VectorSpace 3D Preview](./public/preview.gif)
-*(Replace with a screenshot or GIF of your live app)*
+
 
 ## Live Demo
 
