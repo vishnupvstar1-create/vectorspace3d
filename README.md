@@ -7,7 +7,7 @@ An interactive 60fps 3D graphics playground built from scratch with **React**, *
 
 ## Live Demo
 
-**[View Live on Vercel](https://vectorspace-3d.vercel.app)** *(update with your deployed URL)*
+**[View Live on Vercel](https://vectorspace3d.vercel.app/)** 
 
 ---
 
