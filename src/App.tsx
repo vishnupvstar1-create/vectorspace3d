@@ -2624,7 +2624,7 @@ export default function App() {
           }`}
         >
           <div>
-            AETHER.3D — Built with React, strict TypeScript, Light/Dark Mode & 3D Click Engine.
+            VectorSpace.3D — Built with React, strict TypeScript, Light/Dark Mode & 3D Click Engine.
           </div>
           <div className="flex items-center gap-4">
             <button
