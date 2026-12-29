@@ -1812,6 +1812,73 @@ const InspectorModal: React.FC<InspectorModalProps> = ({
   );
 };
 
+interface FloatingScrollButtonProps {
+  isDark: boolean;
+  targetId?: string;
+}
+
+const FloatingScrollButton: React.FC<FloatingScrollButtonProps> = ({
+  isDark,
+  targetId = 'features-section',
+}) => {
+  const [isScrolledDown, setIsScrolledDown] = React.useState(false);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      // Switch to Up arrow once scrolled past 220px
+      setIsScrolledDown(window.scrollY > 220);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // Check initial position
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const handleClick = () => {
+    if (isScrolledDown) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: window.innerHeight * 0.9, behavior: 'smooth' });
+      }
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      aria-label={isScrolledDown ? 'Scroll back to top' : 'Scroll down to content'}
+      className={`md:hidden fixed bottom-6 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border shadow-lg backdrop-blur-md transition-all duration-300 active:scale-90 ${
+        isDark
+          ? 'border-cyan-400/40 bg-slate-900/85 text-cyan-300 shadow-cyan-500/20 hover:bg-slate-800'
+          : 'border-slate-300/80 bg-white/90 text-slate-800 shadow-slate-400/30 hover:bg-white'
+      }`}
+    >
+      {/* Inline SVG chevron that smoothly rotates 180° when scrolled down */}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={`h-5 w-5 transition-transform duration-300 ${
+          isScrolledDown ? 'rotate-180' : 'rotate-0'
+        }`}
+      >
+        <path d="M12 5v14" />
+        <path d="m19 12-7 7-7-7" />
+      </svg>
+    </button>
+  );
+};
+
 // ============================================================================
 // 8. MAIN APPLICATION COMPONENT
 // ============================================================================
@@ -2553,7 +2620,7 @@ export default function App() {
           ADAPTIVE 3D PERSPECTIVE TILT CARDS SHOWCASE
          ==================================================================== */}
       <section
-        id="showcase"
+        id="features-section"
         className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
@@ -2667,6 +2734,7 @@ export default function App() {
         onClose={() => setInspectorOpen(false)}
         palette={palette}
       />
+      <FloatingScrollButton isDark={theme === 'dark'} targetId="features-section" />
     </div>
   );
 }
